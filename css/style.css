@@ -169,6 +169,41 @@ h6,
     height: 100%;
 }
 
+/* Logo: light version over the hero image, full-colour version on white */
+.brand-logo img {
+    height: 76px;
+    width: auto;
+    transition: height .5s;
+}
+
+.brand-logo .logo-dark,
+.sticky-top .brand-logo .logo-light {
+    display: none;
+}
+
+.sticky-top .brand-logo .logo-dark {
+    display: inline-block;
+}
+
+.sticky-top .brand-logo img {
+    height: 56px;
+}
+
+@media (max-width: 991.98px) {
+    .brand-logo .logo-light {
+        display: none;
+    }
+
+    .brand-logo .logo-dark {
+        display: inline-block;
+    }
+
+    .brand-logo img,
+    .sticky-top .brand-logo img {
+        height: 56px;
+    }
+}
+
 .sticky-top.navbar-dark .navbar-brand h1 .Enmedy {
     color: var(--dark);
 }

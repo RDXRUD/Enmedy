@@ -155,41 +155,60 @@
 
 })(jQuery);
 
-function submitform(){
-    
-    var name=document.getElementById("Name").value;
-    var email=document.getElementById("Email").value;
-    var subject=document.getElementById("Subject").value;
-    var message=document.getElementById("Message").value;
-    var otherSubject = document.getElementById("OtherSubject").value;
-    var otherInput = document.getElementById("otherInput");
-    if(otherInput.style.display == "block"){
-        subject=otherSubject;
+// Web3Forms access key. Public by design: it only delivers enquiries to the
+// inbox it was created for (https://web3forms.com)
+var WEB3FORMS_ACCESS_KEY = "6fdc9a09-df0e-48db-9b8a-aefaca403f0c";
+
+function submitform(event){
+    // Stop the browser from reloading the page, which would cancel the email
+    event.preventDefault();
+
+    var form = document.getElementById("enquiry-form");
+    var button = form.querySelector("button[type='submit']");
+    var name = document.getElementById("Name").value;
+    var email = document.getElementById("Email").value;
+    var subject = document.getElementById("Subject").value;
+    var message = document.getElementById("Message").value;
+    if (subject === "Other") {
+        subject = document.getElementById("OtherSubject").value || "Other";
     }
-    console.log(subject)
-    var body="Name: "+ name + "<br/>Email: "+ email+ "<br/>Subject: "+ subject + "<br/>Message: "+ message;
 
+    function showError(error) {
+        console.error("Enquiry not sent:", error);
+        swal("Something Went Wrong!", "Your enquiry/review has not been sent. Please call or email us instead.", "error");
+    }
 
-    // console.log("sum=bmitform",body)    
-    Email.send({
-        SecureToken:"2ff701b7-d196-49d1-bec6-9f32e74ee64c",
-        
-        SecureToken:"041b1ebc-7ab3-4d63-b62b-5b2b1790d0ee",
-        To : 'rudrakshagarwal03@gmail.com',
-        From : "rudrakshagarwal03@gmail.com",
-        Subject : subject,
-        Body : body
-    }).then(
-      message => {
-        if(message=="OK"){
-            swal("Successfull!","Your enquiry/review has been send","success");
-            document.getElementById("enquiry-form").reset();
+    button.disabled = true;
+    button.textContent = "SENDING...";
+
+    fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            from_name: "Enmedy Website",
+            subject: "Website enquiry: " + subject,
+            name: name,
+            email: email,
+            message: message,
+            botcheck: document.getElementById("botcheck").checked
+        })
+    }).then(function (response) {
+        return response.json().then(function (result) {
+            return { sent: response.ok && result.success !== false, message: result.message };
+        });
+    }).then(function (result) {
+        if (result.sent) {
+            swal("Successful!", "Your enquiry/review has been sent", "success");
+            form.reset();
+            checkOther();
+        } else {
+            showError(result.message);
         }
-        else{
-            swal("Something Went Wrong!","Your enquiry/review has not been send","error")
-        }
-      }
-    );
+    }).catch(showError).then(function () {
+        button.disabled = false;
+        button.textContent = "ENQUIRE";
+    });
 }
 function checkOther() {
     var subjectSelect = document.getElementById("Subject");
