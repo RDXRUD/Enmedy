@@ -21,15 +21,19 @@
     <link rel="icon" href="../assets/images/brand/favicon.ico">
     <link rel="preload" href="../assets/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=3">
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="../assets/css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=3">
     <script>
-        document.documentElement.classList.add('js');
-        // scroll scenes only where movement is welcome, data is not scarce and the browser can do it
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.createImageBitmap && window.IntersectionObserver && !(navigator.connection || {}).saveData) document.documentElement.classList.add('live');
+        (function (c) {
+            c.add('js');
+            // "play": the opening film can run. "live": scenes may also move, because the visitor welcomes it and the browser can do it
+            if (!window.fetch || !window.Promise) return;
+            c.add('play');
+            if (window.createImageBitmap && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('live');
+        })(document.documentElement.classList);
     </script>
-    <script src="../assets/js/main.js?v=1" defer onerror="document.documentElement.classList.remove('js')"></script>
-    <script src="js/main.js?v=1" defer onerror="document.documentElement.classList.remove('live')"></script>
+    <script src="../assets/js/main.js?v=2" defer onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="js/main.js?v=2" defer onerror="document.documentElement.classList.remove('play', 'live')"></script>
 </head>
 <body class="one">
     <a class="skip" href="#main">Skip to content</a>
@@ -194,7 +198,7 @@
             <h2 class="sr" id="locations-title">Our locations</h2>
             <div class="cities__stage">
                 <article class="city city--berlin">
-                    <div class="city__pic"><img src="images/berlin.webp" srcset="../assets/images/photos/berlin-800.webp 800w, ../assets/images/photos/berlin.webp 1400w, images/berlin.webp 2200w" sizes="100vw" width="2200" height="1238" alt="Berlin skyline with the television tower and the river Spree at sunset" loading="lazy" decoding="async"></div>
+                    <div class="city__pic"><picture><source media="(orientation: portrait)" srcset="images/berlin-tall.webp" width="1200" height="1500"><img src="images/berlin.webp" srcset="images/berlin-800.webp 800w, images/berlin-1400.webp 1400w, images/berlin.webp 2200w" sizes="100vw" width="2200" height="1238" alt="Berlin Cathedral and the Museum Island at dusk, reflected in the river Spree" loading="lazy" decoding="async"></picture></div>
                     <div class="city__txt">
                         <h3>Berlin</h3>
                         <img class="city__sign city__sign--germany" src="../assets/images/brand/enmedy_germany_logo_light.png" width="554" height="300" alt="Enmedy Germany">
@@ -282,10 +286,14 @@
     <footer class="foot">
         <div class="wrap">
             <div class="foot__row">
-                <a class="brand" href="#start" aria-label="Enmedy Medical Systems INC, back to top">
-                <img class="brand__de" src="../assets/images/brand/enmedy_germany_logo_light.png" width="554" height="300" alt="Enmedy Germany">
-                <img class="brand__in" src="../assets/images/brand/enmedy_india_logo_light.png" width="436" height="180" alt="Enmedy India">
-            </a>
+                <div class="foot__place">
+                    <img class="foot__sign foot__sign--germany" src="../assets/images/brand/enmedy_germany_logo_light.png" width="554" height="300" alt="Enmedy Germany">
+                    <address>Enmedy Medical Systems INC<br>Kollwitzstraße 76<br>10435 Berlin<br>Germany</address>
+                </div>
+                <div class="foot__place">
+                    <img class="foot__sign foot__sign--india" src="../assets/images/brand/enmedy_india_logo_light.png" width="436" height="180" alt="Enmedy India">
+                    <address>Enmedy Medical Systems INC<br>WeWork Oberoi Commerz II, 20th Floor<br>CTS No. 95, 4 B 3 &amp; 4 590, Off W. E. Highway<br>Oberoi Garden City, Goregaon East (D2)<br>Mumbai 400063, India</address>
+                </div>
                 <nav aria-label="On this page">
                     <ul>
                         <li><a href="#products">Products</a></li>

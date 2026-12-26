@@ -1,0 +1,86 @@
+/* Enmedy Germany, updated version. Everything else comes from ../../css/style.css.
+   A dark room. Light writes the name, and the logo itself lights the table and the instruments in front of it. While you scroll,
+   the light of the studio comes up, and the logo follows the camera and lies down on the steel, where the laser sets it. */
+.film--light { --sign: min(42vw, 66vh, 960px); --pic: max(100vh, 56.25vw); --lift: .13; }     /* width of the logo; height of the picture; how far the logo lies above its middle */
+.film--light .film__view { --up: 0px; }
+.film--light .film__view::before { background: linear-gradient(180deg, rgba(4, 8, 18, .7), transparent 150px), linear-gradient(0deg, rgba(4, 8, 18, .92), rgba(4, 8, 18, .6) 20%, transparent 46%); }
+.film--light .film__open { inset: 0 0 auto; height: 100vh; height: 100svh; min-height: inherit; opacity: 1; transform: none; animation: none; }
+.film--light .film__logo { position: absolute; left: calc(50% - var(--sign) / 2); top: max(var(--head) + 10px, 50% - var(--lift) * var(--pic) - var(--sign) * .271); width: var(--sign); line-height: 0; transform-origin: 0 0; animation: none; }
+.film__logo svg { position: relative; }
+.film__logo::before { content: ""; position: absolute; inset: -23.33% -12.64%; background: url(../images/glow.webp) 0 0 / 100% 100%; opacity: var(--glow, 1); }     /* the glow of the light */
+.film--light .film__words { position: absolute; left: calc(var(--edge) + var(--in)); bottom: clamp(34px, 7.4vh, 78px); }
+.film--light .film__words p { max-width: 25em; margin: 0; font-size: 1.0625rem; line-height: 1.55; color: #c3cee4; text-wrap: balance; }
+.film--light .film__words .film__claim { max-width: none; margin: 0 0 .3em -.03em; font-family: var(--display); font-weight: 260; font-size: clamp(2rem, 3.1vw, 3.25rem); line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; color: #fff; }
+.play .film--light { height: 430vh; }
+.play .film--light .film__view::after { opacity: calc(1 - var(--shade, 1)); }
+.play .film--light .film__logo { will-change: transform, opacity; }
+.play .film--light .film__words { opacity: var(--open, 1); }
+.play .film--light .film__cue { opacity: calc(var(--open, 1) * 2 - 1); }     /* gone before the sinking words reach it */
+.play .film--light .film__words { transform: translateY(calc((1 - var(--open, 1)) * 40px)); }
+.play .film--light .film__open.is-away { visibility: visible; }
+.play .film--light .film__open.is-away > :not(.film__logo), .play .film--light .film__logo.is-away { visibility: hidden; }
+.play .film--light .film__cue { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; flex-direction: column; gap: 12px; font-size: .9375rem; }
+.play .film--light .film__cue::before { order: 1; }
+.play:not(.live) .film--light { height: 300vh; }
+/* the lines along which light writes the logo. They are only needed while it writes */
+.ink { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 200; }
+.spark { display: none; offset-path: path("M9.6 150.3c9.6-2.7 18.4-7 26-13.4c1.6-1.4 6.2-5.3 5.6-7.6c-0.5-2-4.1-2.1-5.7-2.1c-6.8 0.1-13.1 3.5-17.6 8.3c-5.1 5.4-11 16.4-9.2 24c1.3 5.6 6.3 7 11.4 6.4c13.1-1.5 26.7-14.2 37-21.9c5.1-3.7 12.4-9.3 17.8-12.2c3.7 9.7-11.7 28.7-16.7 36.7c12.4-9.3 32.7-30.7 46.9-34.6c5.1-1.4 4.1 4.1 3.7 7.2c-0.5 5-4.2 25.5 5 24.5c6.7-0.8 19.8-15.8 25.3-20.7c4.6-4.1 13-10.3 18.7-12.5c1.4 12-9.1 27-15.1 36.7c9.2-11 17.9-23.1 29-32.3c2-1.6 11.3-9.4 13.2-6.1c2.2 4.1-1.9 29.2-2.1 35.4c3.4-4.1 6.1-8.8 9.5-12.9c2.7-3.4 17.7-19.1 21.6-18.3c3.7 0.8-1.6 23.5 1.6 28.2c4 5.9 22.9-16.7 25.3-20.1L248.8 150.3c4.3-1.2 8.6-2.8 12.6-4.7c2.8-1.4 23.8-13.7 18.1-17.5c-1.7-1.1-5.1-1-7.1-0.7c-7.5 0.9-13.5 5.2-17.9 11.2c-3.8 5-7.8 13.6-6.8 20.1c0.7 4.6 3.9 7 8.5 7.3c10.1 0.6 25-9.5 32-16.2c3.5-3.3 7-9.1 9.4-13.2L343.5 134.5c-4.2-3.7-9.4-6.9-15.2-6.8c-12.5 0.4-26.9 18.7-28.7 30.3c-2.1 13 8.1 9.5 14.5 3.9c6.7-5.9 12.7-13.4 18.8-20c14.7-15.9 31.6-32.1 39.7-52.5c0.5-1.2 5.6-15.5 0.7-12.9c-2.9 1.6-8.2 9.4-10.2 12.5c-10.4 15.4-20.8 37.1-22.8 55.7c-0.6 5.4-0.7 17.1 7.9 15c6.2-1.5 15.6-11.3 20.5-15.7c5.1-4.6 10.6-9.4 16.1-13.5c-2.8 4.9-13.4 22.5-11.1 27.6c3.3 7.3 45.2-23.8 50.6-27.1c-1 8.4-5.5 20.8-8.7 28.7c-3.9 9.7-35 80.7-47.4 72.9c-14.7-9.3 40.8-81.6 74.5-55"); offset-rotate: 0deg; }
+:root:not(.play) .logo-de [mask], .is-written .logo-de [mask] { mask: none; }
+@supports (height: 1svh) { .film--light { --sign: min(42vw, 66svh, 960px); --pic: max(100svh, 56.25vw); } }
+@media (prefers-reduced-motion: reduce) { .logo-de [mask] { mask: none; } }
+@media (prefers-reduced-motion: no-preference) {
+    .play:not(.is-written) .ink { animation: ink both cubic-bezier(.4, .1, .6, .9); }
+    .play:not(.is-written) .ink--1 { animation-delay: 0.15s; animation-duration: 0.66s; }
+    .play:not(.is-written) .ink--2 { animation-delay: 0.84s; animation-duration: 0.17s; }
+    .play:not(.is-written) .ink--3 { animation-delay: 1.04s; animation-duration: 0.71s; }
+    .play:not(.is-written) :is(.ink--4, .ink--5, .ink--6) { animation-timing-function: cubic-bezier(.3, .1, .2, 1); animation-duration: 1s; }
+    .play:not(.is-written) .ink--4 { animation-delay: 1.3s; }
+    .play:not(.is-written) .ink--5 { animation-delay: 1.42s; }
+    .play:not(.is-written) .ink--6 { animation-delay: 1.54s; }
+    .play:not(.is-written) .spark { display: block; animation: spark-way 1.6s cubic-bezier(.4, .1, .6, .9) 0.15s both, spark 1.95s linear 0.15s both; }
+    .play:not(.is-written) .logo-de__land path { animation: dawn .7s ease-out both; }
+    .play:not(.is-written) .logo-de__land :nth-child(1) { animation-delay: 1.35s; }
+    .play:not(.is-written) .logo-de__land :nth-child(2) { animation-delay: 1.41s; }
+    .play:not(.is-written) .logo-de__land :nth-child(3) { animation-delay: 1.46s; }
+    .play:not(.is-written) .logo-de__land :nth-child(4) { animation-delay: 1.52s; }
+    .play:not(.is-written) .logo-de__land :nth-child(5) { animation-delay: 1.57s; }
+    .play:not(.is-written) .logo-de__land :nth-child(6) { animation-delay: 1.62s; }
+    .play:not(.is-written) .logo-de__land :nth-child(7) { animation-delay: 1.68s; }
+    /* its light reaches the table from left to right, as the name grows */
+    .play:not(.is-written) .film--light .film__open::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 37%, #03060e 66%) no-repeat 0 0 / 320% 100%; animation: night 2.1s cubic-bezier(.45, .05, .4, 1) .4s both; }
+    .play:not(.is-written) .film__logo::before { --veil: linear-gradient(90deg, #000 38%, transparent 56%) no-repeat 0 0 / 280% 100%; -webkit-mask: var(--veil); mask: var(--veil); animation: glow 1.9s cubic-bezier(.4, .1, .6, .9) .6s both; }
+    .play .film--light .film__words > * { animation: surface 1.2s var(--ease) 1.7s both; }
+    .play .film--light .film__words > :nth-child(2) { animation-delay: 1.9s; }
+    .play .film--light .film__cue::before, .play .film--light .film__cue { animation-delay: 2.4s; }
+    @keyframes ink { from { stroke-dashoffset: 101; } to { stroke-dashoffset: 0; } }
+    @keyframes spark-way { 0% { offset-distance: 0%; } 41.1% { offset-distance: 41.12%; } 43% { offset-distance: 41.86%; } 53.6% { offset-distance: 52.44%; } 55.5% { offset-distance: 55.55%; } 100% { offset-distance: 100%; } }
+    @keyframes spark { 0%, 100% { opacity: 0; } 8%, 88% { opacity: 1; } }
+    @keyframes dawn { from { opacity: 0; } }
+    @keyframes glow { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+    @keyframes night { from { background-position: 100% 0; } }
+}
+@media (orientation: portrait) {
+    .film--light { --sign: min(82vw, 54vh, 700px, (50vh - var(--pic) * .036 - var(--head) - 10px) * 1.84); --pic: max(100vh, 166.67vw); --lift: .16; }     /* in small square windows it has to fit between the header and the rings */
+    .film--light .film__view::before { background: linear-gradient(180deg, rgba(4, 8, 18, .7), transparent 140px), linear-gradient(0deg, rgba(4, 8, 18, .8), rgba(4, 8, 18, .5) 24%, transparent 44%); }
+    .film--light .film__words { right: calc(var(--edge) + var(--in)); bottom: clamp(108px, 14vh, 156px); }
+    .film--light .film__words p { font-size: clamp(1rem, 2.35vw, 1.25rem); }
+    .film--light .film__words .film__claim { font-size: clamp(1.9rem, 8.4vw, 4rem); }
+    .play .film--light { height: 400vh; }
+    @supports (height: 1svh) { .film--light { --sign: min(82vw, 54svh, 700px, (50svh - var(--pic) * .036 - var(--head) - 10px) * 1.84); --pic: max(100svh, 166.67vw); } }
+}
+/* narrow windows: the words stand above "Scroll", not beside it. In small square ones they need its place */
+@media (orientation: landscape) and (max-width: 960px) and (min-height: 641px) { .film--light .film__words { bottom: 118px; } }
+@media (orientation: portrait) and (max-height: 600px) and (min-width: 440px) {
+    .film--light .film__words { bottom: 34px; }
+    .play .film--light .film__cue { display: none; }
+}
+@media (max-height: 640px) and (orientation: landscape) {
+    .film--light { --sign: min(44vw, 66vh); --lift: .085; }
+    .film--light .film__words { bottom: 20px; }
+    .film--light .film__words p { font-size: 1rem; line-height: 1.45; }
+    .film--light .film__words .film__claim { font-size: 1.7rem; margin-bottom: 4px; }
+    .play .film--light .film__cue { display: none; }
+    @supports (height: 1svh) { .film--light { --sign: min(44vw, 66svh); } }
+}
+
+@media print { .play .film--light { height: auto; } }

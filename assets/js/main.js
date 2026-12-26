@@ -20,9 +20,19 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    /* Links within the page glide. Only after loading: browsers also glide back to the last place when a page is reloaded,
+       and on a slow connection they would roll down from the top and stop somewhere else */
+    window.addEventListener('load', function () { setTimeout(function () { root.classList.add('glides'); }, 300); });
+
     /* Mobile menu */
-    var menu = $('.menu'), nav = $('.nav');
+    var menu = $('.menu'), nav = $('.nav'), still;
     function setMenu(open) {
+        // it fades when it is used, but not when the window passes the width at which the menu button appears
+        if (nav.classList.contains('is-open') !== open) {
+            nav.classList.add('is-moving');
+            clearTimeout(still);
+            still = setTimeout(function () { nav.classList.remove('is-moving'); }, 400);
+        }
         menu.setAttribute('aria-expanded', String(open));
         menu.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
         nav.classList.toggle('is-open', open);
