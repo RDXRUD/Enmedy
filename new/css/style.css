@@ -84,7 +84,8 @@ html:not(.glides) { overflow-anchor: none; }     /* scenes still change their he
 .gate { position: relative; border-top: 1px solid var(--line); }
 .gate__stage { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; overflow: clip; isolation: isolate; }
 .gate__pic { position: absolute; inset: 0; z-index: -1; }
-.gate__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.gate__pic picture { display: contents; }
+.gate__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 80%; }     /* the team stands in the lower half of the photograph */
 .gate__pic::after { content: ""; position: absolute; inset: 0; opacity: var(--veil, 1); background: linear-gradient(270deg, rgba(6, 11, 25, .95) 20%, rgba(6, 11, 25, .74) 46%, rgba(6, 11, 25, .04) 76%), linear-gradient(0deg, rgba(6, 11, 25, .5), transparent 40%); }
 .gate__txt { margin-left: 56%; margin-right: calc(var(--edge) + var(--in)); }
 .gate__txt .lead { margin: 24px 0 34px; color: #cdd8ec; }
@@ -168,36 +169,64 @@ html:not(.glides) { overflow-anchor: none; }     /* scenes still change their he
     @keyframes veil { from { opacity: 0; } }
 }
 
-/* The products pass by while you scroll down: on large screens, and in every window that is used with a mouse */
+/* The products pass by while you scroll down: on large screens, and in every window that is used with a mouse.
+   --w is the width of a picture. --top and --low are the room above the pictures and below the links, where the progress line runs. */
 @media (min-width: 1000px) and (min-height: 640px), (hover: hover) and (pointer: fine) and (min-height: 640px) {
     .live .show { height: var(--show-h, 480vh); padding: 0; }
-    .live .show__stage { --pic: clamp(250px, calc(100vh - 390px), 640px); position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; }
+    .live .show__stage { --w: clamp(216px, calc(75.5vh - 266px), 512px); --top: clamp(24px, 5.3vh, 48px); --low: clamp(58px, 8.4vh, 76px); position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; }
     .live .show__rail { display: flex; width: max-content; height: 100%; padding-top: 76px; transform: translate3d(calc(var(--x, 0) * -1px), 0, 0); }
-    .live .show__head { width: clamp(400px, 38vw, 660px); height: calc(var(--pic) + 48px); margin: 0; padding: 40px 56px 0 max(var(--pad), calc((100vw - var(--max)) / 2)); display: flex; flex-direction: column; justify-content: space-between; }
+    .live .show__head { width: max(clamp(400px, 38vw, 660px), calc((100vw - var(--max)) / 2 + 460px)); height: calc(var(--top) + var(--w) * 1.25); margin: 0; padding: calc(var(--top) - 8px) 56px 0 max(var(--pad), calc((100vw - var(--max)) / 2)); display: flex; flex-direction: column; justify-content: space-between; }
+    .live .show__head h2 { font-size: clamp(2.3rem, min(4.5vw, 8.4vh), 4.25rem); }
     .live .show__head .lead { max-width: 21em; }
     .live .show__track { overflow: visible; padding: 0; gap: 0; }
-    .live .piece { flex: 0 0 auto; width: calc(var(--pic) * .8 + 57px); padding: 48px 28px 0; border-left: 1px solid var(--line); }
-    .live .piece__pic { aspect-ratio: auto; height: var(--pic); }
-    .live .piece__pic img { width: 114%; max-width: none; margin-left: -7%; transform: translate3d(calc(var(--shift, 0) * 6%), 0, 0); }
-    .live .piece__txt { flex: none; }
+    .live .piece { flex: 0 0 auto; width: calc(var(--w) + 57px); padding: var(--top) 28px var(--low); border-left: 1px solid var(--line); }
+    .live .piece__pic { position: relative; flex: 0 1 calc(var(--w) * 1.25); aspect-ratio: auto; min-height: 0; }
+    .live .piece__pic img { position: absolute; inset: 0 auto 0 -7%; width: 114%; max-width: none; transform: translate3d(calc(var(--shift, 0) * 6%), 0, 0); }
+    .live .piece__txt { flex: 1 0 auto; padding-top: clamp(14px, 2.4vh, 22px); }
+    .live .piece__txt h3 { font-size: clamp(1.5rem, 3.7vh, 1.75rem); }
+    .live .piece__txt p { font-size: clamp(.9375rem, 2.1vh, 1rem); }
     .live .piece--ask { width: min(calc(460px + var(--pad)), 100vw); padding: 48px var(--pad) 48px 48px; border: 0; }
-    .live .show__line { display: block; position: absolute; left: var(--edge); right: var(--edge); bottom: 34px; height: 1px; background: var(--line); }
+    .live .show__line { display: block; position: absolute; left: var(--edge); right: var(--edge); bottom: calc(var(--low) * .45); height: 1px; background: var(--line); }
     .live .show__line::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: scaleX(var(--done, 0)); transform-origin: left; }
+
+    /* all pictures share one row, and so do the names, the texts and the links: they line up whatever the length of the words */
+    @supports (grid-template-rows: subgrid) {
+        .live .show__rail { display: grid; grid-template: minmax(var(--top), 1fr) minmax(0, calc(var(--w) * 1.25)) auto auto auto minmax(var(--low), 1.4fr) / auto auto; }
+        .live .show__head { grid-area: 2 / 1; height: auto; margin-top: -8px; padding-top: 0; }
+        .live .show__track { grid-area: 1 / 2 / -1 / 3; display: grid; grid-template-rows: subgrid; grid-auto-flow: column; }
+        .live .piece { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; padding-block: 0; }
+        .live .piece__pic { grid-row: 2; }
+        .live .piece__txt { display: contents; }
+        .live .piece__txt h3 { grid-row: 3; padding-top: clamp(14px, 2.4vh, 22px); }
+        .live .piece__txt p { grid-row: 4; }
+        .live .piece__txt .more { grid-row: 5; justify-self: start; }
+        .live .piece--ask { display: flex; padding-block: 48px; }
+    }
 }
-/* in a narrow window the heading stays above, the products pass below it, and their pictures take the height that is left */
+/* in a narrow window the heading stays above, the products pass below it */
 @media (max-width: 999px) and (min-height: 640px) and (hover: hover) and (pointer: fine) {
-    .live .show__rail { flex-direction: column; }
-    .live .show__head { display: block; width: 100vw; height: auto; padding: clamp(20px, 4.4vh, 44px) var(--pad) clamp(18px, 3vh, 32px); transform: translate3d(calc(var(--x, 0) * 1px), 0, 0); }
-    .live .show__head h2 { margin-bottom: 10px; }
+    .live .show__stage { --w: min(clamp(264px, calc(42vh - 60px), 460px), calc(100vw - 82px)); }
+    .live .show__rail { display: flex; flex-direction: column; }
+    .live .show__head { display: block; width: 100vw; height: auto; margin: 0; padding: clamp(20px, 4.4vh, 44px) var(--pad) 0; transform: translate3d(calc(var(--x, 0) * 1px), 0, 0); }
+    .live .show__head h2 { max-width: none; margin-bottom: 8px; font-size: clamp(1.6rem, 4.6vw, 2.3rem); }
     .live .show__head .lead { max-width: 32em; font-size: 1.0625rem; line-height: 1.5; }
-    .live .show__track { flex: 1; min-height: 0; padding-left: calc(var(--pad) - 17px); }
-    .live .piece { width: min(clamp(300px, 38vh, 440px), calc(100vw - 48px)); padding: 0 16px 50px; }
+    .live .show__track { flex: 1; min-height: 0; padding-left: calc(var(--pad) - 17px); grid-template-rows: minmax(18px, .5fr) minmax(0, calc(var(--w) * 1.25)) auto auto auto minmax(var(--low), 1fr); }
+    .live .piece { width: calc(var(--w) + 33px); padding-inline: 16px; }
     .live .piece:first-child { border-color: transparent; }
-    .live .piece__pic { flex: 1 1 0; height: auto; min-height: 0; }
-    .live .piece__txt { min-height: 234px; padding-top: 14px; }
     .live .piece--ask { width: min(420px, 100vw); padding: 0 var(--pad) 50px 32px; }
 }
-@media (max-width: 999px) and (min-height: 640px) and (max-height: 759px) and (hover: hover) and (pointer: fine) { .live .show__head .lead { display: none; } }
+@media (max-width: 999px) and (min-height: 640px) and (max-height: 839px) and (hover: hover) and (pointer: fine) { .live .show__head .lead { display: none; } }
+/* in a low one the words stand beside the picture */
+@media (min-width: 560px) and (max-width: 999px) and (min-height: 640px) and (max-height: 699px) and (hover: hover) and (pointer: fine) {
+    @supports (grid-template-rows: subgrid) {
+        .live .show__stage { --w: min(296px, calc(50vw - 56px)); }
+        .live .show__track { grid-template-rows: minmax(18px, .5fr) calc(var(--w) * 1.25) minmax(var(--low), 1fr); }
+        .live .piece { width: min(calc(var(--w) * 2 + 48px), calc(100vw - 40px)); grid-template-columns: var(--w) minmax(0, 1fr); column-gap: 24px; }
+        .live .piece__txt { grid-area: 2 / 2; display: flex; }
+        .live .piece__txt h3 { padding-top: 0; }
+        .live .piece--ask { width: min(420px, 100vw); }
+    }
+}
 @media (min-width: 1000px) and (min-height: 640px) {
     .live .cities { height: 240vh; }
     .live .cities__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; }
@@ -232,7 +261,8 @@ html:not(.glides) { overflow-anchor: none; }     /* scenes still change their he
 @media (orientation: portrait) and (min-width: 460px) { .film__view { --rest: 147px; } }
 @media (orientation: portrait) and (max-width: 340px) { .film__view { --rest: 199px; } }
 @media (orientation: portrait) and (max-width: 290px) { .film__view { --rest: 226px; } }
-@media (max-width: 310px) { .film__go .arrow { display: none; } }     /* room for the music button */
+@media (orientation: landscape) and (max-width: 700px) { .gate__txt { margin-left: 47%; } }
+@media (max-width: 310px) { .film__go .arrow, .gate__txt .arrow { display: none; } }     /* room for the music button */
 @media (max-width: 900px) {
     .film__mark, .work__grid { grid-template-columns: minmax(0, 1fr); }
     .film__open { bottom: 40px; }
@@ -245,15 +275,18 @@ html:not(.glides) { overflow-anchor: none; }     /* scenes still change their he
 }
 @media (max-width: 640px) { .foot__row { grid-template-columns: minmax(0, 1fr); gap: 36px; } .foot__sign { --s: 132px; } .foot__place address { margin-top: 16px; } }
 @media (max-width: 900px) and (orientation: portrait) {
-    /* the picture takes the room above the words, whatever the height of the screen */
-    .gate__stage { flex-direction: column; align-items: stretch; }
-    .gate__pic { position: relative; inset: auto; flex: 1 1 0; min-height: 240px; margin-bottom: -44px; }
-    .gate__pic img { position: absolute; inset: 0; object-position: 20% 50%; }
-    .gate__pic::after { background: linear-gradient(0deg, var(--bg) 3%, rgba(7, 13, 28, .84) 10%, rgba(7, 13, 28, .3) 20%, rgba(7, 13, 28, 0) 32%); }
-    .gate__txt { margin: 0 var(--pad); padding-bottom: 64px; }
+    /* the picture takes the room between the header and the words, whatever the height of the screen. The team stands
+       at its lower edge, so the picture is held there, and the words only cover its last few pixels */
+    .gate__stage { flex-direction: column; align-items: stretch; padding-top: 68px; }
+    .gate__pic { position: relative; inset: auto; flex: 1 1 0; min-height: 150px; margin-bottom: -34px; }
+    .gate__pic img { position: absolute; inset: 0; height: calc(100% - 1px); object-position: 22% 100%; transform-origin: 50% 90%; }
+    .gate__pic::after { background: linear-gradient(0deg, var(--bg) 3%, rgba(7, 13, 28, .84) 9%, rgba(7, 13, 28, .28) 19%, rgba(7, 13, 28, 0) 30%); }
+    .gate__txt { margin: 0 var(--pad); padding-bottom: clamp(30px, 6vh, 64px); }
+    .gate__txt h2 { font-size: clamp(1.8rem, 5.4vh, 2.3rem); }
+    .gate__txt .lead { margin: clamp(10px, 2.4vh, 24px) 0 clamp(18px, 3.4vh, 34px); }
     .live .gate { height: 185vh; }
-    .live .gate__txt { padding-bottom: calc(64px + 100lvh - 100svh); }
-    .live .gate__pic { clip-path: inset(calc(var(--o) * 18%) calc(var(--o) * var(--pad)) calc(var(--o) * 20%)); }
+    .live .gate__txt { padding-bottom: calc(clamp(30px, 6vh, 64px) + 100lvh - 100svh); }
+    .live .gate__pic { clip-path: inset(calc(var(--o) * 7%) calc(var(--o) * var(--pad)) calc(var(--o) * 13%)); }
     .city { min-height: 92vh; min-height: 92svh; }
     /* the photograph stands above and fades into the dark. The name of the city begins below the buildings, whatever
        the shape of the window: they end at 60 % of the height in the photo of Berlin and at 68 % in that of Mumbai */
@@ -290,12 +323,12 @@ html:not(.glides) { overflow-anchor: none; }     /* scenes still change their he
     .play .film__mark p { font-size: 1rem; line-height: 1.5; }
     .piece { flex: 0 0 min(80vw, 600px); flex-direction: row; gap: 26px; }
     .piece__pic { flex: 0 0 auto; height: max(210px, calc(100vh - 150px)); }
-    .piece__txt { justify-content: center; padding: 0; }
-    .piece .more { margin-top: 0; }
+    .piece__txt { padding: 0; }
     .piece--ask { flex-direction: column; gap: 12px; }
-    .gate__stage { padding-top: 60px; }
-    .gate__txt h2 { font-size: clamp(1.7rem, 9vh, 2.8rem); }
-    .gate__txt .lead { margin: 12px 0 18px; }
+    .gate__stage { padding-top: 64px; }
+    .gate__pic img { object-position: 30% 92%; }
+    .gate__txt h2 { font-size: clamp(1.6rem, 8.6vh, 2.8rem); }
+    .gate__txt .lead { margin: clamp(6px, 3vh, 12px) 0 clamp(12px, 4.4vh, 18px); font-size: 1rem; line-height: 1.5; }
     .city__txt { padding-bottom: 26px; row-gap: 12px; }
     .city__sign { --s: clamp(120px, 34vh, 170px); }
     .city__pic::after { background: radial-gradient(26% 46% at 13% 50%, rgba(5, 10, 23, .72), rgba(5, 10, 23, .5) 50%, transparent), linear-gradient(270deg, rgba(5, 10, 23, .9) 26%, rgba(5, 10, 23, .62) 46%, rgba(5, 10, 23, .1) 72%), linear-gradient(0deg, rgba(5, 10, 23, .9), rgba(5, 10, 23, .1) 70%); }

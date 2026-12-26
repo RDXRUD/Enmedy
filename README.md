@@ -23,7 +23,8 @@ new/                    Second version of the website: one single page to scroll
   index.html            The whole page
   css/style.css         Its scenes. Colours, fonts, header and form come from assets/
   js/main.js            Its movement: opening film, laser engraving, products, cities
-  images/               Photographs of Berlin and Mumbai
+  images/               Photographs of Berlin and Mumbai. surgery-tall.webp is the part of the operating
+                        theatre that phones show
   images/film/          The opening film, one picture per step: wide/ for landscape, tall/ for phones
   germany/updated/      The same single page with the focus on Enmedy Germany, at /new/germany/updated.
                         In a dark room, light writes the German logo, and the logo lights the instruments.
@@ -31,8 +32,8 @@ new/                    Second version of the website: one single page to scroll
                         film of new/. Not linked either.
     index.html          The whole page
     css/style.css       Styles of its opening. Everything else comes from new/css/style.css
-    images/             The German logo as light, its glow (glow.webp) and the engraving, the path of the
-                        logo (logo.json), and the two product pictures that show the complete logo
+    images/             The German logo as light, its glow (glow.webp) and the engraving, and the path of the
+                        logo (logo.json). The product pictures are those of the main site, with the plain engraving
     images/wide/, tall/ Its own first part of the film: the logo lights the instruments, and they carry no
                         name before the laser writes it. The rest of the film comes from new/images/film/
 
