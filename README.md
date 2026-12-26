@@ -39,7 +39,7 @@ assets/
 
 - **Text:** edit the page directly. The header and footer are repeated in all seven pages, so change them in each one.
 - **Pictures:** each picture exists in several widths, for example `wound.webp` and `wound-600.webp`. Replace all of them and keep the proportions.
-- **Styles and script:** after changing `style.css` or `main.js`, raise the number in `?v=1` in all pages so that browsers load the new version.
+- **Styles and script:** after changing `style.css` or `main.js`, raise the number after `?v=` in all pages so that browsers load the new version.
 - **Version in `new/`:** it has its own copy of the texts, addresses and form fields, so make changes there as well. To make it visible to search engines, remove the `noindex` line at the top of `new/index.html`.
 - **Enquiry form:** Web3Forms delivers the messages. The access key is in `assets/js/main.js`.
 

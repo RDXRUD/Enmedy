@@ -199,15 +199,20 @@ main::after { right: var(--edge); }
 .band--right .wrap { padding-left: 54%; }
 .band--right::after { background: linear-gradient(270deg, rgba(6, 11, 25, .96) 22%, rgba(6, 11, 25, .72) 48%, rgba(6, 11, 25, .06) 76%), linear-gradient(0deg, rgba(6, 11, 25, .5), transparent 40%); }
 
-/* Locations */
+/* Locations: the words stand on the photograph, the logo of the country above its city */
 .places { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-.place { background: var(--bg); }
-.place__pic { overflow: hidden; }
-.place__pic img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; transition: transform 1.6s var(--ease); }
-.place:hover img { transform: scale(1.035); }
-.place__txt { padding: 34px max(var(--in), 20px) 46px; display: grid; grid-template-columns: clamp(150px, 14.5vw, 236px) minmax(0, 1fr); gap: 16px 24px; }
-.place h3 { font-family: var(--display); font-weight: 300; font-size: clamp(2.4rem, 4vw, 3.75rem); line-height: 1; letter-spacing: -.012em; }
-.place address { color: var(--muted); line-height: 1.6; font-size: 1rem; }
+.place { position: relative; display: flex; align-items: flex-end; min-height: clamp(560px, 44vw, 700px); overflow: hidden; isolation: isolate; background: var(--bg); }
+.place__pic { position: absolute; inset: 0; z-index: -1; }
+.place__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+.place__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 10, 23, .95) 4%, rgba(5, 10, 23, .8) 34%, rgba(5, 10, 23, .42) 54%, rgba(5, 10, 23, .04) 78%); }
+.place:hover .place__pic img { transform: scale(1.035); }
+.place__txt { width: 100%; padding: 0 max(var(--in), 20px) clamp(32px, 3vw, 46px); display: grid; grid-template: "sign info" "name info" / minmax(0, 1fr) 324px; gap: 20px 28px; align-items: end; }
+.place__txt > div { grid-area: info; }
+.sign { width: auto; height: var(--s); }
+.sign--india { height: calc(var(--s) * .7); }   /* same size of lettering as in the German logo */
+.place .sign { --s: clamp(74px, 6.4vw, 96px); grid-area: sign; }
+.place h3 { grid-area: name; font-family: var(--display); font-weight: 300; font-size: clamp(2.4rem, 4vw, 3.75rem); line-height: 1; letter-spacing: -.012em; }
+.place address { color: #d8e1f2; line-height: 1.6; font-size: 1rem; }
 .place .more { margin-top: 12px; padding: 8px 0; color: var(--text); font-size: 1rem; }
 
 /* Closing call to action with the logo arcs */
@@ -229,6 +234,8 @@ main::after { right: var(--edge); }
 .foot__two li { break-inside: avoid; }
 .foot p { color: var(--muted); }
 .foot__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; margin-top: clamp(48px, 5vw, 76px); padding-block: 26px 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
+.foot__end p a { padding-block: 14px; color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .25s; }
+.foot__end p a:hover { color: var(--gold-bright); }
 .foot__end ul { display: flex; gap: 28px; }
 .foot__end li a { padding: 0; }
 
@@ -287,6 +294,7 @@ main::after { right: var(--edge); }
 .facts { margin-top: 44px; border-top: 1px solid var(--line); }
 .facts div { display: grid; grid-template-columns: 116px 1fr; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--muted); }
+.facts .sign { --s: 56px; margin-top: 14px; }
 .facts a { transition: color .25s; }
 .facts a:hover { color: var(--gold-bright); }
 .facts .more { padding: 4px 0; margin-top: 10px; }
@@ -364,12 +372,17 @@ main::after { right: var(--edge); }
 @media (max-width: 1400px) {
     .hero__tool { top: calc(var(--head) + 10px); height: calc(100% - var(--head) - 10px); }  /* keeps the rings clear of the menu */
 }
+@media (max-width: 1340px) {
+    .place { min-height: 640px; }
+    .place__pic::after { background: linear-gradient(0deg, rgba(5, 10, 23, .95) 4%, rgba(5, 10, 23, .84) 45%, rgba(5, 10, 23, .6) 61%, rgba(5, 10, 23, .06) 90%); }
+    .place__txt { grid-template: "sign" "name" "info" / minmax(0, 1fr); gap: 14px; }
+    .place address { min-height: 8em; }                   /* five lines in both, so logos and names stay level */
+}
 @media (max-width: 1180px) {
     .hero__copy { width: 33%; }
     .hero__links { width: 27%; }
     .mark { width: 180px; }
     .foot__grid { grid-template-columns: 1fr 1.5fr; }
-    .place__txt { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
     :root { --head: 76px; --in: 0px; --tool: min(49vh, 440px); }
@@ -420,8 +433,9 @@ main::after { right: var(--edge); }
     .areas { grid-template-columns: 1fr 1fr; margin-inline: 0; }
     .area--lead { aspect-ratio: 4 / 5; grid-row: auto; }
     .places, .item, .steps { margin-inline: 0; }
-    .place__txt { padding: 26px var(--pad) 40px; }
-    .place__pic img { aspect-ratio: 4 / 3; }
+    .place { min-height: 600px; }
+    .place address { min-height: 0; }
+    .place__txt { padding: 0 var(--pad) 40px; }
 
     .detail__stage { margin-inline: 0; }
     .detail__stage > img { width: 128%; max-width: none; margin-left: -14%; }
@@ -471,5 +485,6 @@ main::after { right: var(--edge); }
     .form { margin-inline: calc(var(--pad) * -1); padding: 34px var(--pad); }
     .form__row { grid-template-columns: 1fr; }
     .facts div { grid-template-columns: 1fr; gap: 4px; }
+    .facts .sign { margin-block: 10px 12px; }
 }
 @media (max-width: 360px) { .brand__in { display: none; } .brand::before { display: none; } }

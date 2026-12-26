@@ -107,9 +107,14 @@
 .city { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; overflow: clip; isolation: isolate; }
 .city__pic { position: absolute; inset: 0; z-index: -1; }
 .city__pic img { width: 100%; height: 100%; object-fit: cover; }
-.city__pic::after { content: ""; position: absolute; inset: 0; background: radial-gradient(46% 62% at 84% 92%, rgba(5, 10, 23, .78), rgba(5, 10, 23, .5) 55%, transparent), linear-gradient(0deg, rgba(5, 10, 23, .93) 4%, rgba(5, 10, 23, .66) 34%, rgba(5, 10, 23, .06) 74%), linear-gradient(180deg, rgba(5, 10, 23, .55), transparent 22%); }
-.city__txt { width: 100%; margin-inline: var(--edge); padding: 0 var(--in) clamp(48px, 8.5vh, 92px); display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 24px 48px; align-items: end; }
-.city h3 { font-family: var(--display); font-weight: 220; font-size: clamp(4.4rem, min(15.6vw, 32vh), 17rem); line-height: .78; letter-spacing: -.035em; margin-left: -.05em; padding-bottom: .1em; }
+.city__pic::after { content: ""; position: absolute; inset: 0; background: radial-gradient(30% 34% at 13% 60%, rgba(5, 10, 23, .62), transparent), radial-gradient(46% 62% at 84% 92%, rgba(5, 10, 23, .78), rgba(5, 10, 23, .5) 55%, transparent), linear-gradient(0deg, rgba(5, 10, 23, .93) 4%, rgba(5, 10, 23, .66) 34%, rgba(5, 10, 23, .06) 74%), linear-gradient(180deg, rgba(5, 10, 23, .55), transparent 22%); }
+.city__txt { width: 100%; margin-inline: var(--edge); padding: 0 var(--in) clamp(48px, 8.5vh, 92px); display: grid; grid-template: "sign info" "name info" / minmax(0, 1fr) 372px; gap: 28px 48px; align-items: end; }
+.city__txt > div { grid-area: info; }
+/* The logo of the country above its city. Both letterings have the same place and width,
+   so while the picture changes, the German logo turns into the Indian one. */
+.city__sign { --s: clamp(180px, 17vw, 270px); grid-area: sign; width: var(--s); height: auto; }
+.city__sign--india { width: calc(var(--s) * .8); margin-bottom: calc(var(--s) * .104); }
+.city h3 { grid-area: name; font-family: var(--display); font-weight: 220; font-size: clamp(4.4rem, min(15.6vw, 32vh), 17rem); line-height: .78; letter-spacing: -.035em; margin-left: -.05em; padding-bottom: .1em; }
 .city address { color: #d8e1f2; line-height: 1.6; }
 .city__time { margin-top: 14px; color: #d8e1f2; }
 .city__time time { color: var(--gold-bright); font-feature-settings: "tnum", "lnum"; }
@@ -207,7 +212,10 @@
     .live .gate__txt { padding-bottom: calc(64px + 100lvh - 100svh); }
     .live .gate__pic { clip-path: inset(calc(var(--o) * 18%) calc(var(--o) * var(--pad)) calc(var(--o) * 20%)); }
     .city { min-height: 92vh; min-height: 92svh; }
-    .city__txt { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .city__txt { grid-template: "name" "sign" "info" / minmax(0, 1fr); gap: 24px; }
+    .city__pic::after { background: linear-gradient(0deg, rgba(5, 10, 23, .95) 8%, rgba(5, 10, 23, .84) 48%, rgba(5, 10, 23, .5) 66%, rgba(5, 10, 23, .06) 92%), linear-gradient(180deg, rgba(5, 10, 23, .5), transparent 20%); }
+    .city__sign { --s: 164px; }
+    .city__sign--india { margin-bottom: 0; }
     .city h3 { font-size: clamp(5.4rem, 27vw, 12rem); }
 }
 @media (max-width: 520px) {
@@ -233,7 +241,8 @@
     .gate__stage { padding-top: 60px; }
     .gate__txt h2 { font-size: clamp(1.7rem, 9vh, 2.8rem); }
     .gate__txt .lead { margin: 12px 0 18px; }
-    .city__txt { padding-bottom: 26px; }
+    .city__txt { padding-bottom: 26px; row-gap: 12px; }
+    .city__sign { --s: clamp(120px, 34vh, 170px); }
     .city__pic::after { background: linear-gradient(270deg, rgba(5, 10, 23, .9) 26%, rgba(5, 10, 23, .62) 46%, rgba(5, 10, 23, .1) 72%), linear-gradient(0deg, rgba(5, 10, 23, .9), rgba(5, 10, 23, .1) 70%); }
 }
 
