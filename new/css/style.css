@@ -301,57 +301,12 @@ html:not(.glides) { overflow-anchor: none; }     /* scenes still change their he
     .city__pic::after { background: radial-gradient(26% 46% at 13% 50%, rgba(5, 10, 23, .72), rgba(5, 10, 23, .5) 50%, transparent), linear-gradient(270deg, rgba(5, 10, 23, .9) 26%, rgba(5, 10, 23, .62) 46%, rgba(5, 10, 23, .1) 72%), linear-gradient(0deg, rgba(5, 10, 23, .9), rgba(5, 10, 23, .1) 70%); }
 }
 
-/* 8. The Germany version (germany/index.html) --------------------------------
-   The German logo stands alone in front of instruments that are still out of focus. While you scroll, they become sharp,
-   and the logo follows the camera and lies down on the steel, where the laser sets it. Then the small logo appears above. */
+/* 8. The Germany version (germany/updated/) ---------------------------------
+   Its opening has its own styles in germany/updated/css/style.css. The small logo at the top appears once the laser has set the large one. */
 .brand--de::before { display: none; }
-.film--sign { --sign: min(56vw, 88vh, 1080px); --claim: .058; }                /* width of the logo; size of the claim as a share of it */
-.film--sign .film__view { --up: 0px; }
-.film--sign .film__view::before { background: linear-gradient(180deg, rgba(5, 10, 23, .86), rgba(5, 10, 23, .4) 90px, transparent 220px), radial-gradient(58% 62% at 47% 47%, rgba(5, 10, 23, .72), rgba(5, 10, 23, .56) 55%, rgba(5, 10, 23, .1) 100%), rgba(5, 10, 23, .16); }
-.film--sign .film__open { inset: 0 0 auto; height: 100vh; height: 100svh; min-height: inherit; padding: 84px var(--pad) 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 1; transform: none; animation: none; }
-.film--sign .film__logo { flex: none; width: var(--sign); line-height: 0; transform-origin: 0 0; animation: none; }
 .film__logo svg { width: 100%; height: auto; overflow: visible; }
-/* the words begin on the edge of the G in GERMANY, and the yellow arc reaches around them */
-.film--sign .film__words { flex: none; width: var(--sign); margin-top: calc(var(--sign) * -.07); padding-left: calc(var(--sign) * .047); }
-.film--sign .film__words p { max-width: 25em; margin: 0; font-size: 1.125rem; line-height: 1.55; color: #d3ddf1; text-wrap: balance; }
-.film--sign .film__words .film__claim { max-width: none; margin: 0 0 calc(var(--sign) * .017) -.03em; font-family: var(--display); font-weight: 280; font-size: calc(var(--sign) * var(--claim)); line-height: 1.12; letter-spacing: -.008em; white-space: nowrap; color: #fff; }
-.play .film--sign { height: 430vh; }
-.play .film--sign .film__logo { will-change: transform, opacity; }
-.play .film--sign .film__words, .play .film--sign .film__cue { opacity: var(--open, 1); }
-.play .film--sign .film__words { transform: translateY(calc((1 - var(--open, 1)) * 40px)); }
-.play .film--sign .film__open.is-away { visibility: visible; }
-.play .film--sign .film__open.is-away > :not(.film__logo), .play .film--sign .film__logo.is-away { visibility: hidden; }
-.play .film--sign .film__cue { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; flex-direction: column; gap: 12px; font-size: .9375rem; }
-.play .film--sign .film__cue::before { order: 1; }
-.play:not(.live) .film--sign { height: 300vh; }
 .play .one--de .head .brand { opacity: 0; visibility: hidden; transition: opacity .7s var(--ease), visibility .7s; }
 .play:is(.is-signed, .nav-open) .one--de .head .brand { opacity: 1; visibility: visible; }
-@supports (height: 1svh) { .film--sign { --sign: min(56vw, 88svh, 1080px); } }
-@media (prefers-reduced-motion: no-preference) {
-    /* when the page opens, the logo appears in one soft sweep of light, then the words */
-    .play:not(.is-written) .sign-de { --veil: linear-gradient(105deg, #000 42%, transparent 58%) no-repeat 0 0 / 260% 100%; -webkit-mask: var(--veil); mask: var(--veil); animation: sweep 1.7s cubic-bezier(.3, .1, .25, 1) .1s both; }
-    .play .film--sign .film__words > * { animation: surface 1.1s var(--ease) .95s both; }
-    .play .film--sign .film__words > :nth-child(2) { animation-delay: 1.1s; }
-    .play .film--sign .film__cue::before, .play .film--sign .film__cue { animation-delay: 1.7s; }
-    @keyframes sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
-}
-@media (orientation: portrait) {
-    .film--sign { --sign: min(84vw, 58vh, 720px); --claim: .083; }
-    .film--sign .film__open { padding-bottom: 128px; }
-    .film--sign .film__words p { font-size: clamp(1rem, 2.35vw, 1.25rem); }
-    .film--sign .film__words .film__claim { margin-bottom: max(.35em, 9px); }
-    .film--sign .film__view::before { background: linear-gradient(180deg, rgba(5, 10, 23, .86), rgba(5, 10, 23, .4) 80px, transparent 200px), radial-gradient(96% 44% at 48% 48%, rgba(5, 10, 23, .72), rgba(5, 10, 23, .56) 58%, rgba(5, 10, 23, .1) 100%), rgba(5, 10, 23, .16); }
-    .play .film--sign { height: 400vh; }
-    @supports (height: 1svh) { .film--sign { --sign: min(84vw, 58svh, 720px); } }
-}
-@media (max-height: 640px) and (orientation: landscape) {
-    .film--sign { --sign: min(50vw, 78vh); --claim: .066; }
-    .film--sign .film__open { padding: 70px var(--pad) 18px; }
-    .film--sign .film__words p { width: max-content; max-width: 22em; font-size: 1rem; line-height: 1.45; }     /* two lines, wider than the logo */
-    .film--sign .film__words .film__claim { margin-bottom: 6px; }
-    .play .film--sign .film__cue { display: none; }
-    @supports (height: 1svh) { .film--sign { --sign: min(50vw, 78svh); } }
-}
 
 @media print {
     .play .film, .live .show, .live .gate, .live .cities { height: auto; }

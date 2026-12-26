@@ -1,6 +1,6 @@
 /* Enmedy, single-scroll version: the scenes that follow the scroll position.
    Header, menu, music and enquiry form come from ../assets/js/main.js
-   The Germany versions (germany/ and germany/updated/) use the same file. Their opening differs: the logo itself flies into the steel. */
+   The Germany version (germany/updated/) uses the same file. Its opening differs: the logo itself flies into the steel. */
 (function () {
     'use strict';
 
@@ -90,10 +90,10 @@
             for (var f in FILM) FILM[f].mark = FILM[f].sign;
             FILM.tall.hang = .1;                    // below the logo the lower arm of the instrument needs room as well
             FILM.tall.near = .14;                   // on phones the camera comes closer, so that GERMANY stays easy to read
-            // when the logo has appeared, its masks can go. In the updated version light writes it, stroke by stroke
+            // light writes the logo, stroke by stroke. Once it has finished, the masks can go
             var written = function () { root.classList.add('is-written'); }, stroke = $('.ink--6', sign);
             if (stroke) stroke.addEventListener('animationend', written);
-            setTimeout(written, stroke ? 6000 : 2600);
+            setTimeout(written, 6000);
         }
 
         /* loading: a rough version of the flight first, then the steps in between */
@@ -287,7 +287,7 @@
                 move = tilt(home.w, home.h, corner);
             }
             sign.style.transform = move;
-            sign.style.setProperty('--glow', (1 - ease(part(t, .25, .85))).toFixed(3));      // updated version: near the steel the light of the logo fades
+            sign.style.setProperty('--glow', (1 - ease(part(t, .25, .85))).toFixed(3));      // near the steel the light of the logo fades
             sign.style.opacity = (1 - gone).toFixed(3);
             sign.classList.toggle('is-away', gone >= 1);
         }
